@@ -1,3 +1,7 @@
+@extends('layouts.app')
+
+@section('content')
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -27,7 +31,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('students.update',$student->id) }}" method="POST">
+            <form action="{{ route('students.update',$student->id) }}" method="POST" enctype="multipart/form-data">
 
                 @csrf
                 @method('PUT')
@@ -85,6 +89,27 @@
                         rows="4">{{ old('address',$student->address) }}</textarea>
                 </div>
 
+                <div class="mb-3">
+                    <label>Current Image</label><br>
+
+                    @if($student->image)
+                        <img src="{{ asset('storage/' . $student->image) }}"
+                             width="150"
+                             class="img-thumbnail mb-2">
+                    @else
+                        <p>No image uploaded.</p>
+                    @endif
+                </div>
+
+                <div class="mb-3">
+                    <label>Change Image</label>
+                    <input
+                        type="file"
+                        name="image"
+                        class="form-control"
+                        accept="image/*">
+                </div>
+
                 <button class="btn btn-success">
                     Update Student
                 </button>
@@ -103,3 +128,4 @@
 
 </body>
 </html>
+@endsection

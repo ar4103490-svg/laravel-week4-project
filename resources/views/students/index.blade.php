@@ -1,3 +1,6 @@
+@extends('layouts.app')
+
+@section('content')
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,31 +25,36 @@
             {{ session('success') }}
         </div>
     @endif
-<form action="{{ route('students.index') }}" method="GET" class="row mb-3">
 
-    <div class="col-md-4">
-        <input
-            type="text"
-            name="search"
-            class="form-control"
-            placeholder="Search by Name or Email"
-            value="{{ $search }}">
+    <form action="{{ route('students.index') }}" method="GET" class="row mb-3">
+
+        <div class="col-md-4">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by Name or Email"
+                value="{{ $search }}">
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary">
+                Search
+            </button>
+        </div>
+
+    </form>
+
+    <div class="d-flex justify-content-center mb-3">
+        {{ $students->links() }}
     </div>
 
-    <div class="col-md-2">
-        <button class="btn btn-primary">
-            Search
-        </button>
-    </div>
-
-</form>
     <table class="table table-bordered table-striped">
-<div class="d-flex justify-content-center">
-    {{ $students->links() }}
-</div>
+
         <thead class="table-dark">
             <tr>
                 <th>ID</th>
+                <th>Image</th>
                 <th>Name</th>
                 <th>Email</th>
                 <th>Phone</th>
@@ -65,6 +73,17 @@
 
                 <td>{{ $student->id }}</td>
 
+                <td>
+                    @if($student->image)
+                        <img src="{{ asset('storage/' . $student->image) }}"
+                             width="70"
+                             height="70"
+                             class="rounded-circle">
+                    @else
+                        <span class="text-muted">No Image</span>
+                    @endif
+                </td>
+
                 <td>{{ $student->name }}</td>
 
                 <td>{{ $student->email }}</td>
@@ -77,44 +96,42 @@
 
                 <td>{{ $student->address }}</td>
 
-     <td>
+                <td>
 
-    <a href="{{ route('students.show', $student->id) }}"
-       class="btn btn-info btn-sm">
-        View
-    </a>
+                    <a href="{{ route('students.show', $student->id) }}"
+                       class="btn btn-info btn-sm">
+                        View
+                    </a>
 
-    <a href="{{ route('students.edit', $student->id) }}"
-       class="btn btn-warning btn-sm">
-        Edit
-    </a>
+                    <a href="{{ route('students.edit', $student->id) }}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
 
-    <form action="{{ route('students.destroy', $student->id) }}"
-          method="POST"
-          style="display:inline;">
+                    <form action="{{ route('students.destroy', $student->id) }}"
+                          method="POST"
+                          style="display:inline;">
 
-        @csrf
-        @method('DELETE')
+                        @csrf
+                        @method('DELETE')
 
-        <button class="btn btn-danger btn-sm"
-                onclick="return confirm('Delete this student?')">
-            Delete
-        </button>
+                        <button class="btn btn-danger btn-sm"
+                                onclick="return confirm('Delete this student?')">
+                            Delete
+                        </button>
 
-    </form>
+                    </form>
 
-</td>
+                </td>
 
             </tr>
 
         @empty
 
             <tr>
-
-                <td colspan="8" class="text-center">
+                <td colspan="9" class="text-center">
                     No students found.
                 </td>
-
             </tr>
 
         @endforelse
@@ -127,3 +144,4 @@
 
 </body>
 </html>
+@endsection

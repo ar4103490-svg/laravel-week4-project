@@ -1,51 +1,84 @@
+@extends('layouts.app')
+
+@section('content')
+
 <!DOCTYPE html>
 <html>
 <head>
+    <title>Student Details</title>
 
-<title>Student Details</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
 
 <div class="container mt-5">
 
-<div class="card">
+    <div class="card">
 
-<div class="card-header bg-info text-white">
+        <div class="card-header bg-info text-white">
+            <h3>Student Details</h3>
+        </div>
 
-<h3>Student Details</h3>
+        <div class="card-body">
 
-</div>
+            <p><strong>Name:</strong> {{ $student->name }}</p>
+            <p><strong>Email:</strong> {{ $student->email }}</p>
+            <p><strong>Phone:</strong> {{ $student->phone }}</p>
+            <p><strong>Age:</strong> {{ $student->age }}</p>
+            <p><strong>Department:</strong> {{ $student->department }}</p>
+            <p><strong>Address:</strong> {{ $student->address }}</p>
 
-<div class="card-body">
+            <hr>
 
-<p><strong>Name:</strong> {{ $student->name }}</p>
+            <h4>Enrolled Courses</h4>
 
-<p><strong>Email:</strong> {{ $student->email }}</p>
+            @if($student->courses->count())
 
-<p><strong>Phone:</strong> {{ $student->phone }}</p>
+                <table class="table table-bordered table-striped mt-3">
 
-<p><strong>Age:</strong> {{ $student->age }}</p>
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Course</th>
+                            <th>Teacher</th>
+                            <th>Credit Hours</th>
+                        </tr>
+                    </thead>
 
-<p><strong>Department:</strong> {{ $student->department }}</p>
+                    <tbody>
 
-<p><strong>Address:</strong> {{ $student->address }}</p>
+                        @foreach($student->courses as $course)
 
-<a href="{{ route('students.index') }}" class="btn btn-secondary">
+                        <tr>
+                            <td>{{ $course->course_name }}</td>
+                            <td>{{ $course->teacher }}</td>
+                            <td>{{ $course->credit_hours }}</td>
+                        </tr>
 
-Back
+                        @endforeach
 
-</a>
+                    </tbody>
 
-</div>
+                </table>
 
-</div>
+            @else
+
+                <div class="alert alert-warning mt-3">
+                    No courses assigned to this student.
+                </div>
+
+            @endif
+
+            <a href="{{ route('students.index') }}" class="btn btn-secondary mt-3">
+                Back
+            </a>
+
+        </div>
+
+    </div>
 
 </div>
 
 </body>
-
 </html>
+@endsection

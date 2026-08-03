@@ -1,3 +1,6 @@
+@extends('layouts.app')
+
+@section('content')
 <!DOCTYPE html>
 <html>
 <head>
@@ -34,7 +37,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('students.store') }}" method="POST">
+            <form action="{{ route('students.store') }}" method="POST" enctype="multipart/form-data">
 
                 @csrf
 
@@ -97,6 +100,15 @@
                         placeholder="Enter address">{{ old('address') }}</textarea>
                 </div>
 
+                <div class="mb-3">
+                    <label class="form-label">Student Image</label>
+                    <input
+                        type="file"
+                        name="image"
+                        class="form-control"
+                        accept="image/*">
+                </div>
+
                 <button type="submit" class="btn btn-success">
                     Save Student
                 </button>
@@ -114,3 +126,4 @@
 
 </body>
 </html>
+@endsection
